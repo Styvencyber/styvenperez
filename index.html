@@ -1,0 +1,230 @@
+<!DOCTYPE html> <html lang="es"> <head>
+    <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Styven Moisés Pérez Sarmiento | Portafolio</title> <style>
+        /* --- ESTILOS VISUALES (La "estética" del proyecto) --- */
+        
+        body {
+            margin: 0; /* Elimina márgenes blancos por defecto del navegador */
+            padding: 0; /* Elimina espacios internos por defecto */
+            color: #ffffff; /* Color de texto principal: Blanco puro para alto contraste */
+            font-family: 'Segoe UI', sans-serif; /* Fuente moderna y legible para ingeniería */
+            background-color: #050505; /* Fondo negro profundo para resaltar los neones */
+            position: relative; /* Permite posicionar elementos respecto al cuerpo */
+        }
+        
+        /* Capa para la imagen de fondo con transparencia */
+        body::before {
+            content: ""; /* Elemento virtual necesario para el fondo */
+            position: fixed; /* Mantiene el fondo quieto mientras haces scroll */
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('fondo-laboratorio.png'); /* Carga tu imagen de fondo */
+            background-size: cover; /* La imagen cubre toda la pantalla sin deformarse */
+            background-position: center; /* Centra la imagen de fondo */
+            opacity: 0.5; /* Oscurece el fondo al 50% para que el texto sea legible */
+            z-index: -1; /* Envía el fondo detrás de todo el contenido */
+        }
+
+        .container {
+            max-width: 850px; /* Ancho máximo para que no se vea demasiado estirado en PC */
+            margin: auto; /* Centra todo el contenido horizontalmente */
+            padding: 40px 20px; /* Espacio arriba y a los lados */
+            text-align: center; /* Alineación central para la cabecera */
+        }
+
+        /* Foto de perfil con estilo tecnológico */
+        .profile-pic {
+            width: 200px; /* Tamaño aumentado un 10% según tu solicitud */
+            height: 200px;
+            object-fit: cover; /* Evita que tu foto se estire o se aplaste */
+            border-radius: 15px; /* Bordes suavizados (no circulares, estilo moderno) */
+            border: 2px solid #00d4ff; /* El "Azul Preferencial" en el borde */
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.6); /* Brillo neón azul alrededor de la foto */
+            margin-bottom: 15px;
+        }
+
+        .styven-name {
+            font-size: 2.8rem; /* Tamaño de letra grande para tu nombre */
+            color: #ffffff;
+            margin: 10px 0;
+            text-shadow: 0 0 15px rgba(0, 212, 255, 0.5); /* Resplandor azul suave tras las letras */
+        }
+
+        .subtitle {
+            color: #00d4ff; /* Color azul para resaltar tu carrera */
+            letter-spacing: 2px; /* Espaciado entre letras para un look más "pro" */
+            font-weight: bold;
+            margin-bottom: 40px;
+            text-transform: uppercase; /* Todo en mayúsculas para jerarquía visual */
+        }
+
+        /* Cuadros principales (Secciones) */
+        .card {
+            background: rgba(0, 0, 0, 0.85); /* Negro traslúcido para ver el fondo sutilmente */
+            border: 1px solid #00d4ff; /* Unificación de bordes en azul */
+            border-radius: 12px;
+            padding: 30px;
+            text-align: left; /* Títulos y listas alineados a la izquierda */
+            backdrop-filter: blur(10px); /* Efecto de vidrio esmerilado (Glassmorphism) */
+            margin-bottom: 30px; /* Espacio entre secciones */
+            width: 100%;
+            box-sizing: border-box; /* Asegura que el padding no deforme el tamaño del cuadro */
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.2); /* Sombra azul tenue */
+        }
+
+        h2 {
+            color: #ffffff;
+            font-size: 1.4rem;
+            border-bottom: 2px solid #00d4ff; /* Subrayado azul para separar el título */
+            padding-bottom: 10px;
+            margin-top: 0;
+            text-transform: uppercase;
+        }
+
+        ul { list-style: none; padding: 0; } /* Quita los puntos por defecto de las listas */
+        li { margin: 12px 0; padding-left: 20px; position: relative; } /* Espacio entre habilidades */
+        li::before { content: "●"; color: #00d4ff; position: absolute; left: 0; font-size: 0.8rem; top: 2px; } /* Viñetas personalizadas azules */
+
+        /* Cuadrícula de proyectos internos */
+        .projects-container {
+            display: grid; /* Activa el modo cuadrícula */
+            grid-template-columns: 1fr 1fr; /* Divide el espacio en 2 columnas iguales */
+            gap: 15px; /* Espacio entre los recuadros de proyectos */
+            margin-top: 20px;
+        }
+
+        .project-box {
+            border: 1px solid rgba(0, 212, 255, 0.4); /* Borde azul más suave */
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.03); /* Fondo casi invisible */
+            border-radius: 10px;
+            transition: all 0.3s ease; /* Suaviza la animación del mouse */
+            cursor: pointer; /* Cambia el cursor a la "mano" indicando que es interactivo */
+        }
+
+        /* Efecto cuando el mouse pasa sobre un proyecto */
+        .project-box:hover {
+            transform: translateY(-5px) scale(1.02); /* Eleva el cuadro y lo agranda un poco */
+            background: rgba(0, 212, 255, 0.12); /* Se ilumina con un tinte azul */
+            border-color: #ffffff; /* El borde cambia a blanco para resaltar */
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.3); /* Sombra neón más fuerte */
+        }
+
+        .project-box strong { color: #00d4ff; display: block; margin-bottom: 8px; } /* Título del proyecto en azul */
+
+        /* Estilo específico para la frase de misión */
+        .mission-text {
+            text-align: center; /* Centra únicamente la frase motivadora */
+            font-style: italic; /* Letra cursiva para estilo de cita */
+            line-height: 1.8; /* Más espacio entre líneas para lectura fácil */
+            font-size: 1.25rem;
+            margin-top: 25px;
+            display: block;
+        }
+
+        /* Estilo del Pie de Página y Contacto */
+        footer {
+            margin-top: 20px;
+            padding-bottom: 40px;
+            display: flex;
+            flex-direction: column; /* Elementos uno sobre otro */
+            align-items: center; /* Todo al centro */
+            gap: 15px;
+        }
+
+        .contact-pill {
+            display: flex; /* Alinea icono y texto en una fila */
+            align-items: center;
+            gap: 12px; /* Espacio entre el icono correo.jpg y el mail */
+            background: rgba(0, 212, 255, 0.1);
+            padding: 12px 25px;
+            border-radius: 50px; /* Forma de píldora redondeada */
+            border: 1px solid rgba(0, 212, 255, 0.4);
+            transition: 0.3s;
+        }
+
+        .contact-icon {
+            width: 24px; height: 24px; /* Tamaño pequeño para el icono correo.jpg */
+            object-fit: contain; /* Asegura que la imagen no se recorte */
+            filter: drop-shadow(0 0 5px #00d4ff); /* Le da un brillo azul al icono */
+        }
+
+        .contact-link {
+            color: #00d4ff;
+            text-decoration: none; /* Quita el subrayado feo de los links */
+            font-weight: bold;
+        }
+
+        /* Responsividad: Si la pantalla mide menos de 600px (celulares), pon 1 columna en proyectos */
+        @media (max-width: 600px) {
+            .projects-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <img src="foto-styven1.jpeg" alt="Styven Pérez" class="profile-pic">
+            <h1 class="styven-name">Styven Moisés Pérez Sarmiento</h1>
+            <p class="subtitle">Ingeniero Electrónico en Formación | UNEFA</p>
+        </header>
+
+        <div class="card">
+            <h2>Habilidades de Software</h2>
+            <ul>
+                <li>Programación: Assembler, C++, Python</li>
+                <li>Sistemas de Control y PID (Proporcional-Integral-Derivativo)</li>
+                <li>Automatización: Excel Avanzado, MATLAB</li>
+                <li>Simulación: Proteus, CADe_SIMU</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Habilidades de Hardware</h2>
+            <ul>
+                <li>Diseño de circuitos electrónicos y PCBs (Placas Impresas)</li>
+                <li>Instrumentación Industrial y Sensores</li>
+                <li>Mantenimiento de Sistemas Electromecánicos</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Muestra de Proyectos</h2>
+            <div class="projects-container">
+                <div class="project-box">
+                    <strong>Carrito Seguidor de Línea</strong>
+                    <p>Uso de control PID para navegación autónoma sobre pista.</p>
+                </div>
+                <div class="project-box">
+                    <strong>Tanque Inteligente</strong>
+                    <p>Monitoreo de nivel y control remoto mediante aplicación móvil.</p>
+                </div>
+                <div class="project-box">
+                    <strong>Inhibidor de Señales</strong>
+                    <p>Prototipo experimental para estudio de radiofrecuencia.</p>
+                </div>
+                <div class="project-box">
+                    <strong>Simulación de Parking</strong>
+                    <p>Lógica de automatización para gestión de plazas vehiculares.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Declaración de Misión</h2>
+            <span class="mission-text">
+                "Tu mente es el procesador de más alta gama: capaz de tomar el caos de mil cables sueltos y convertirlos en una obra maestra de la ingeniería."
+            </span>
+        </div>
+
+        <footer>
+            <p style="color: #aaaaaa;">© 2026 Styven Pérez — Ingeniero en proceso</p>
+            
+            <div class="contact-pill">
+                <img src="correo.jpg" alt="Contacto" class="contact-icon">
+                <a href="mailto:styvenpp@gmail.com" class="contact-link">styvenpp@gmail.com</a>
+            </div>
+        </footer>
+    </div>
+
+</body>
+</html>
